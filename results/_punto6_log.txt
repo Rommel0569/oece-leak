@@ -1,0 +1,39 @@
+calidad de fechas OK; máximos: {'fin_de_semana': 0.0044, 'dias_prop_neg': 0.0001, 'dias_bases_neg': 0.0}
+           referencia    pct     n
+no visto en 2019-2025 0.0000     1
+no visto en 2019-2024 0.5839 33125
+           total 2026 1.0000 56729
+entrenado A
+entrenado B
+    mes    n  tasa_desierto  pct_tipo_no_visto_2019_2025  auc GBM+historia A  auc GBM+historia B  auc regla B
+2026-01  861          0.145                          0.0               0.680               0.688        0.632
+2026-02 4361          0.137                          0.0               0.680               0.695        0.636
+2026-03 7177          0.174                          0.0               0.675               0.683        0.615
+2026-04 7062          0.169                          0.0               0.656               0.669        0.614
+2026-05 6596          0.177                          0.0               0.637               0.654        0.576
+2026-06 6469          0.178                          0.0               0.643               0.665        0.616
+2026-07 5676          0.194                          0.0               0.657               0.671        0.605
+2026-08 5730          0.184                          0.0               0.653               0.667        0.594
+2026-09 5624          0.185                          0.0               0.676               0.693        0.617
+2026-10 4965          0.151                          0.0               0.687               0.706        0.616
+2026-11 2208          0.122                          0.0               0.686               0.699        0.659
+GBM+historia A 0.6593
+GBM sin historia A 0.6509
+regla A 0.5832
+logistica A 0.6069
+GBM+historia B 0.6748
+GBM sin historia B 0.6686
+regla B 0.6075
+logistica B 0.6237
+              hipotesis  estimacion  ic_lo  ic_hi  cumple_puntual  cumple_ic
+         AUC(B) >= 0.66      0.6748 0.6561 0.6954            True      False
+AUC(B) - AUC(A) >= 0.03      0.0155 0.0102 0.0217           False      False
+       experimento          split  n_test    auc  auc_lo  auc_hi
+    GBM+historia A  2025 completo   69702 0.6585  0.6435  0.6765
+    GBM+historia A 2025 sin abril   61241 0.6550  0.6381  0.6724
+GBM sin historia A  2025 completo   69702 0.6484  0.6332  0.6666
+GBM sin historia A 2025 sin abril   61241 0.6450  0.6285  0.6623
+           regla A  2025 completo   69702 0.5677  0.5499  0.5900
+           regla A 2025 sin abril   61241 0.5654  0.5465  0.5863
+       logistica A  2025 completo   69702 0.5798  0.5642  0.5981
+       logistica A 2025 sin abril   61241 0.5797  0.5632  0.5961

@@ -1,0 +1,14 @@
+paso,nombre,segundos,codigo_salida
+1,convertir,175.8,0
+2,tablas por proceso,25.3,0
+3,reconvocatoria,1633.6,0
+4,placebo global,232.8,0
+5,script del autor (fechas correctas),38.9,0
+5,script del autor (dayfirst simulado),38.6,0
+6,ablación,2504.0,0
+7,rolling-origin,1171.4,0
+8,H3 y variante,240.2,0
+9,"calibración, carga, SHAP, subgrupos",448.1,0
+10,prueba fuera de tiempo 2026,400.4,0
+11,consolidar tablas,1.1,0
+total,corrida completa,6910.2,

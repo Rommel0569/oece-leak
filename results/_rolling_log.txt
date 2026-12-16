@@ -1,0 +1,39 @@
+2021 regla 0.6732
+2021 logistica 0.6885
+2021 GBM_A 0.7184
+2021 GBM_B+historia 0.726
+2022 regla 0.6691
+2022 logistica 0.6768
+2022 GBM_A 0.7031
+2022 GBM_B+historia 0.7095
+2023 regla 0.6515
+2023 logistica 0.668
+2023 GBM_A 0.7111
+2023 GBM_B+historia 0.713
+2024 regla 0.6424
+2024 logistica 0.6675
+2024 GBM_A 0.7018
+2024 GBM_B+historia 0.709
+2025 regla 0.5689
+2025 logistica 0.5798
+2025 GBM_A 0.6484
+2025 GBM_B+historia 0.6585
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\pasos3a5.py", line 99, in <module>
+    {"ablacion": ablacion, "rolling": rolling}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\pasos3a5.py", line 95, in rolling
+    a = res[res.experimento == m].set_index("split").auc; print(m, "AUC por año:", a.round(4).to_dict(), "| max |\u0394| entre años consecutivos:", round(a.diff().abs().max(), 4))
+                                                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0394' in position 7: character maps to <undefined>
+              comparacion   d_auc      lo      hi
+0           GBM_A - regla  0.0514  0.0453  0.0576
+1  GBM_B+historia - regla  0.0580  0.0510  0.0647
+2       GBM_A - logistica  0.0403  0.0360  0.0449
+3  GBM_B+historia - GBM_A  0.0066  0.0043  0.0088
+regla AUC por año: {2021: 0.6732, 2022: 0.6691, 2023: 0.6515, 2024: 0.6424, 2025: 0.5689} 

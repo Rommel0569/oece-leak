@@ -1,0 +1,21 @@
+# Datos (abiertos pero voluminosos; se descargan del portal del OECE; ver README)
+data/
+*.parquet
+# Material de terceros con derechos de autor (tesis y artículo de referencia)
+referencias/
+/*.pdf
+/*.docx
+# Claves y secretos
+.env
+*.env
+*.key
+*.pem
+*secret*
+*credential*
+# Entorno y caché
+__pycache__/
+.venv/
+*.egg-info/
+.pytest_cache/
+# Corridas de reproducción (se regeneran con scripts/reproducir.py)
+results/producto/reproduccion/

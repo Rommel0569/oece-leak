@@ -1,0 +1,19 @@
+correcta 2022-23 A_limpia (control) 0.6942
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\pasos3a5.py", line 99, in <module>
+    {"ablacion": ablacion, "rolling": rolling}[sys.argv[1]]()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\pasos3a5.py", line 61, in ablacion
+    te, s = fit_pred(d, trc, tec, num, cat)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\pasos3a5.py", line 34, in fit_pred
+    m = M.GBM(num, cat=cat, seed=seed, topk=200).fit(tr, tr.y)
+        ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\models.py", line 42, in __init__
+    asegurar_sin_fuga(list(num) + list(cat))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\Documents\TESIS ASI FINAL V\src\oece_leak\features.py", line 33, in asegurar_sin_fuga
+    raise ValueError(f"Variables con fuga o no conocidas al convocar: {mal}")
+ValueError: Variables con fuga o no conocidas al convocar: ['dias_bases', 'dias_prop', 'dow']

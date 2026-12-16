@@ -1,0 +1,3 @@
+hipotesis,estimacion,ic_lo,ic_hi,cumple_puntual,cumple_ic,modelo,periodo,B
+AUC(B) >= 0.66,0.6747989354359749,0.6560503499642222,0.6953764112113362,True,False,GBM+historia,2026-01..2026-09,1000
+AUC(B) - AUC(A) >= 0.03,0.015497583114233993,0.010217964163799706,0.021687998276042206,False,False,GBM+historia,2026-01..2026-09,1000

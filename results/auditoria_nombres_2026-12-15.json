@@ -1,0 +1,12 @@
+{
+ "solo_convocatorias": [
+  "moneda",
+  "monto_referencial_item",
+  "sector / nivel de gobierno",
+  "tipocompra"
+ ],
+ "solo_desiertos": [
+  "monto_referencial_item_soles",
+  "tipo_compra"
+ ]
+}

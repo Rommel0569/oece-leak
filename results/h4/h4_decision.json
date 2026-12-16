@@ -1,0 +1,79 @@
+{
+  "adoptadas": [
+    "A",
+    "C"
+  ],
+  "configuracion_final": [
+    "C"
+  ],
+  "variables_finales": [
+    "lm",
+    "n_items",
+    "mes",
+    "ent_tasa",
+    "ent_n",
+    "txt_score"
+  ],
+  "hiperparametros_finales": {
+    "learning_rate": 0.06,
+    "max_depth": null,
+    "min_samples_leaf": 20
+  },
+  "hiperparametros_E_elegidos": {
+    "learning_rate": 0.1,
+    "max_depth": null,
+    "min_samples_leaf": 20
+  },
+  "candidata_C_descartada_por_control": false,
+  "union": {
+    "mejor_individual": "C",
+    "union_supera_a_mejor": false
+  },
+  "decision_por_candidata": {
+    "A": {
+      "ic_sobre_0_en_3": true,
+      "anios_prec10_baja": 0,
+      "adoptada": true,
+      "motivo": "adoptada",
+      "d_auc_medio_2022_24": 0.004098440330310112
+    },
+    "B": {
+      "ic_sobre_0_en_3": false,
+      "anios_prec10_baja": 1,
+      "adoptada": false,
+      "motivo": "IC95 no > 0 en los 3 años",
+      "d_auc_medio_2022_24": -8.339179938998686e-05
+    },
+    "C": {
+      "ic_sobre_0_en_3": true,
+      "anios_prec10_baja": 0,
+      "adoptada": true,
+      "motivo": "adoptada",
+      "d_auc_medio_2022_24": 0.01289640516867041
+    },
+    "D": {
+      "ic_sobre_0_en_3": false,
+      "anios_prec10_baja": 1,
+      "adoptada": false,
+      "motivo": "IC95 no > 0 en los 3 años",
+      "d_auc_medio_2022_24": -0.00021201582064722668
+    },
+    "E": {
+      "ic_sobre_0_en_3": false,
+      "anios_prec10_baja": 1,
+      "adoptada": false,
+      "motivo": "IC95 no > 0 en los 3 años",
+      "d_auc_medio_2022_24": -0.000349601904001499
+    }
+  },
+  "configuraciones_probadas": 6,
+  "regla": "IC95 inferior > 0 en 2022, 2023 y 2024 y prec. top-10 % no baja en >= 2 de esos años; 2025 descriptivo",
+  "nota": "las tres pruebas comparten años de entrenamiento: no son independientes",
+  "B": 1000,
+  "semillas": [
+    0,
+    1,
+    2
+  ],
+  "fecha": "2026-12-16"
+}

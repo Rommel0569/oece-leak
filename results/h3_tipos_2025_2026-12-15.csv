@@ -1,0 +1,31 @@
+tipoprocesoseleccion,tipo_nuevo,n,tasa
+Adjudicación Simplificada,False,14149,0.1735811718142625
+Licitación Pública Abreviada,True,13279,0.19067700881090444
+Concurso Público Abreviado,True,12014,0.2422174130181455
+Subasta Inversa Electrónica,False,8288,0.18774131274131275
+Comparación de Precios,False,5205,0.1690682036503362
+Contratación Directa,False,3854,0.0
+Licitación Pública,False,3448,0.15458236658932714
+Regímen Especial,False,2043,0.048458149779735685
+Concurso Público de Servicios,True,1898,0.18651211801896733
+Convenio,False,1579,0.0766307789740342
+Contratación Internacional,False,1079,0.005560704355885079
+Concurso Público,False,1038,0.15895953757225434
+Concurso Público para Consultoría,True,637,0.2731554160125589
+Adjudicación Abreviada,False,439,0.0
+Adjudicación Selectiva,False,259,0.28957528957528955
+Adjudicación Simplificada-Homologación,False,226,0.3407079646017699
+Procedimiento Especial de Contratación,False,93,0.2903225806451613
+Concurso Público Abreviado Homologación,True,51,0.39215686274509803
+Procedimiento Especial de Contratación-Nueva Convocatoria por Desierto ,False,45,0.3333333333333333
+Licitación Pública Abreviada Homologación,True,32,0.09375
+Concurso Público Abreviado Séptima DCF Ley N°32069,True,11,0.0
+Licitación Pública Abreviada - Ley N°26859,True,9,0.1111111111111111
+Concurso Público Abreviado - Ley N°26859,True,6,0.16666666666666666
+Licitación Pública Abreviada - Ley N°31589,True,5,0.0
+Licitación Pública Abreviada Séptima DCF Ley N°32069,True,4,0.0
+Concurso Público Abreviado - Ley N°31589,True,3,0.0
+Proceso por Competencia,False,3,0.6666666666666666
+Selección de Consultores Individuales,False,3,0.3333333333333333
+Adjudicación Simplificada - Séptima Disposición Complementaria Final Reg. Ley 30225,False,1,0.0
+Adjudicación para Contrato Marco,False,1,0.0

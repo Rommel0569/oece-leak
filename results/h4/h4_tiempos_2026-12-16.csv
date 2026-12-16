@@ -1,0 +1,14 @@
+fase,segundos
+preparar datos 2018-2025,3.2
+grilla E (validación interna 2021),20.8
+"6 modelos, prueba 2022 (train 2019-2021)",39.2
+"6 modelos, prueba 2023 (train 2019-2022)",52.3
+"6 modelos, prueba 2024 (train 2019-2023)",71.2
+"6 modelos, prueba 2025 (train 2019-2024)",85.8
+bootstrap candidatas,447.2
+"1 modelos, prueba 2022 (train 2019-2021)",18.0
+"1 modelos, prueba 2023 (train 2019-2022)",26.4
+"1 modelos, prueba 2024 (train 2019-2023)",38.4
+"1 modelos, prueba 2025 (train 2019-2024)",44.4
+fase de decisión (total),1022.0
+prueba 2026 (total),108.2

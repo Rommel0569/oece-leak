@@ -1,0 +1,85 @@
+procesos: 517,958 | desiertos: 17.505%
+
+=== % de procesos con algun previo de la misma clave, por clase y año ===
+
+[k_letras]  global: y=0 0.171 | y=1 0.277
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.123  0.196         1.59
+2019     0.172  0.220         1.28
+2020     0.153  0.325         2.12
+2021     0.173  0.335         1.94
+2022     0.187  0.346         1.85
+2023     0.161  0.307         1.91
+2024     0.187  0.238         1.27
+2025     0.198  0.220         1.11
+  AUC univariado de nprev (k_letras, 2022-23): 0.5737
+  AUC univariado de nprev (k_letras, 2024-25): 0.5163
+
+[k_digitos]  global: y=0 0.158 | y=1 0.268
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.116  0.191         1.65
+2019     0.161  0.212         1.32
+2020     0.139  0.317         2.28
+2021     0.157  0.326         2.08
+2022     0.174  0.337         1.94
+2023     0.150  0.299         1.99
+2024     0.172  0.226         1.31
+2025     0.182  0.211         1.16
+  AUC univariado de nprev (k_digitos, 2022-23): 0.5760
+  AUC univariado de nprev (k_digitos, 2024-25): 0.5189
+
+[k_ent_letras]  global: y=0 0.159 | y=1 0.268
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.108  0.183         1.69
+2019     0.154  0.205         1.33
+2020     0.136  0.315         2.32
+2021     0.160  0.327         2.04
+2022     0.178  0.338         1.90
+2023     0.152  0.300         1.97
+2024     0.179  0.231         1.29
+2025     0.191  0.215         1.13
+  AUC univariado de nprev (k_ent_letras, 2022-23): 0.5753
+  AUC univariado de nprev (k_ent_letras, 2024-25): 0.5174
+
+=== 10 ejemplos de claves normalizadas con previo (clave solo letras) ===
+
+-- DESIERTOS
+  [2 previos] adquisicion de equipos de proteccion personal para las diferentes areas de la municipalida
+  [1 previos] contratacion de servicio de ampliacion y acondicionamiento de infraestructura servicio de 
+  [1 previos] servicio de elaboracion de expediente tecnico denominado creacion de los servicios operati
+  [1 previos] adq de combustible para meses
+  [3 previos] servicio de recepcion habilitacion y envio de correspondencia a las agencias de provincias
+  [1 previos] servicio de seguridad y vigilancia para los terrenos de titularidad del ministerio de tran
+  [1 previos] adquisicion de agregados para la ejecucion del saldo de obra construccion de la carretera 
+  [1 previos] servicio de reparacion u overhaul de componentes de diversos sistemas del programa fokker 
+  [3 previos] servicio de desmontaje y cambio de torres metalicas del sistema de video vigilancia
+  [2 previos] adquisicion de diesel b s para direccion regional
+
+-- CONTRATADOS
+  [2 previos] adquisicion de un camion para ser utilizado en el transporte de plantones de bambu desde e
+  [1 previos] adquisicion de cemento portland tipo i para la ejecucion de la obra denominado mejoramient
+  [47 previos] tercero supervisor titulado ingenieria ambiental
+  [1 previos] elaboracion del expediente tecnico mejoramiento y ampliacion del servicio del sistema de a
+  [1 previos] material granular para base tipo b para la obra mejoramiento del servicio de transitabilid
+  [2 previos] servicio de implementacion y acondicionamiento del stand feria global birdfair rutland rei
+  [1 previos] ejecucion del plan de mantenimiento del sistema de agua potable de la localidad de patzuca
+  [1 previos] servicio de mantenimiento preventivo soporte tecnico y configuracion de red gpon sede jesu
+  [3 previos] contratacion del servicio de asesoramiento tecnico en avionica para aeronaves de fabricaci
+  [1 previos] adquisicion de agregados para la ejecucion del proyecto mejoramiento del servicio de agua 
+
+=== GBM (150 iteraciones fijas, sin parada temprana) ===
+
+2019-20 -> 2022-23: base (+hist. entidad) AUC = 0.7044
+   + nprev[k_letras]: AUC = 0.7174  (delta +0.0130)
+   + nprev[k_digitos]: AUC = 0.7161  (delta +0.0117)
+   + nprev[k_ent_letras]: AUC = 0.7174  (delta +0.0131)
+
+2019-23 -> 2024-25: base (+hist. entidad) AUC = 0.6806
+   + nprev[k_letras]: AUC = 0.6752  (delta -0.0054)
+   + nprev[k_digitos]: AUC = 0.6753  (delta -0.0053)
+   + nprev[k_ent_letras]: AUC = 0.6757  (delta -0.0049)
+
+Guardado: results/comparacion_reconvocatoria.csv

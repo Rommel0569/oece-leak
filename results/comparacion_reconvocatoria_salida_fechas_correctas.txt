@@ -1,0 +1,85 @@
+procesos: 517,958 | desiertos: 17.505%
+
+=== % de procesos con algun previo de la misma clave, por clase y año ===
+
+[k_letras]  global: y=0 0.179 | y=1 0.235
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.123  0.196         1.59
+2019     0.172  0.220         1.28
+2020     0.171  0.226         1.32
+2021     0.190  0.258         1.36
+2022     0.204  0.272         1.33
+2023     0.176  0.231         1.31
+2024     0.187  0.238         1.27
+2025     0.198  0.220         1.11
+  AUC univariado de nprev (k_letras, 2022-23): 0.5296
+  AUC univariado de nprev (k_letras, 2024-25): 0.5163
+
+[k_digitos]  global: y=0 0.166 | y=1 0.226
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.116  0.191         1.65
+2019     0.161  0.212         1.32
+2020     0.158  0.218         1.38
+2021     0.174  0.249         1.43
+2022     0.192  0.263         1.37
+2023     0.165  0.222         1.35
+2024     0.172  0.226         1.31
+2025     0.182  0.211         1.16
+  AUC univariado de nprev (k_digitos, 2022-23): 0.5313
+  AUC univariado de nprev (k_digitos, 2024-25): 0.5189
+
+[k_ent_letras]  global: y=0 0.168 | y=1 0.226
+y            0      1  razon_y1/y0
+cohorte                           
+2018     0.108  0.183         1.69
+2019     0.154  0.205         1.33
+2020     0.154  0.214         1.39
+2021     0.177  0.249         1.41
+2022     0.195  0.263         1.35
+2023     0.168  0.224         1.33
+2024     0.179  0.231         1.29
+2025     0.191  0.215         1.13
+  AUC univariado de nprev (k_ent_letras, 2022-23): 0.5302
+  AUC univariado de nprev (k_ent_letras, 2024-25): 0.5174
+
+=== 10 ejemplos de claves normalizadas con previo (clave solo letras) ===
+
+-- DESIERTOS
+  [1 previos] servicio de elaboracion de estudios de investigacion de mercado para medir el prosicionami
+  [1 previos] contratacion del servicio de mantenimiento correctivo de vehiculos mayores meta regpol apu
+  [1 previos] contratacion del suministro de verduras para el consumo de los animales del jardin zoologi
+  [1 previos] adquisicion de combustible para las unidades vehiculares que prestan servicio del recojo d
+  [1 previos] suministro de diesel b s uv para la sub gerencia de abastecimiento y comercializacion de l
+  [1 previos] servicio de mantenimiento y reparacion de los grupos electrogenosde las bases de control f
+  [3 previos] suministro de combustible para la flota vehicular y equipos electromecanicos para el hospi
+  [1 previos] contratacion de material agregado para ser utilizado en la creacion de losas deportivas mu
+  [2 previos] adquisicion de productos farmaceuticos para los establecimientos de salud de la direccion 
+  [1 previos] contratacion de la ejecucion del saldo de obra adecuacion mejoramiento y sustitucion de la
+
+-- CONTRATADOS
+  [1 previos] suministro de combustible diesel b s y gasohol regular para la unidad operativa grifo muni
+  [2 previos] adquisicion de suministro de combustible para la unidades vehiculares y motorizadas de la 
+  [1 previos] contratacion para la ejecucion de la obra renovacion de puente en el la via vecinal lm emp
+  [1 previos] servicio de rediseno e impresion de textos para la implementacion del programa plan lector
+  [3 previos] adquisicion de equipos de proteccion personal epp se
+  [1 previos] adquisicion de adoquines de concreto para la ejecucion del proyecto mejoramiento servicios
+  [41 previos] adquisicion de insumos para el programa vaso de leche
+  [1 previos] supervision de la obra denominada mejoramiento de las redes y conexiones domiciliarias de 
+  [1 previos] servicio de transporte de personal del centro produccion mantaro en la ruta jauja huancayo
+  [1 previos] adquisicion de articulos para el sistema electrico y electronico para la reparacion de hel
+
+=== GBM (150 iteraciones fijas, sin parada temprana) ===
+
+2019-20 -> 2022-23: base (+hist. entidad) AUC = 0.7005
+   + nprev[k_letras]: AUC = 0.7000  (delta -0.0005)
+   + nprev[k_digitos]: AUC = 0.6993  (delta -0.0012)
+   + nprev[k_ent_letras]: AUC = 0.7004  (delta -0.0001)
+
+2019-23 -> 2024-25: base (+hist. entidad) AUC = 0.6816
+   + nprev[k_letras]: AUC = 0.6817  (delta +0.0001)
+   + nprev[k_digitos]: AUC = 0.6818  (delta +0.0002)
+   + nprev[k_ent_letras]: AUC = 0.6826  (delta +0.0010)
+
+Guardado: results/comparacion_reconvocatoria.csv
