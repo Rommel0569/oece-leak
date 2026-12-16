@@ -125,4 +125,5 @@ results/         resultados con fecha; results/producto/ (modelo final y reprodu
 
 ## Licencia
 
-Pendiente de definir por el autor.
+MIT (ver [LICENSE](LICENSE)). La licencia cubre el código y los resultados de este repositorio. No cubre los datos
+del OECE, que se descargan de su portal y se rigen por sus propios términos.

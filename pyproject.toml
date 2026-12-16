@@ -3,6 +3,8 @@ name = "oece-leak"
 version = "0.1.0"
 description = "Evaluación libre de fugas de modelos predictivos sobre datos abiertos OECE/SEACE (procesos desiertos)"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 # Versiones fijadas: las cifras de results/ se obtuvieron con exactamente estas (Python 3.13.9, Windows 11).
 dependencies = [
     "pandas==3.0.5",
