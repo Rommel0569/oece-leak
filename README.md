@@ -44,7 +44,7 @@ pytest -q            # 29 pruebas
 
 Los datos no están en el repositorio (`data/` está en `.gitignore`). Se descargan del **Portal de Datos Abiertos
 del OECE** (conjuntos *Convocatorias* y *Desiertos*, un archivo por año, y el *Diccionario de datos*).
-<!-- PENDIENTE (autor): pegar aquí la URL exacta de descarga verificada. -->
+Acceso al portal: https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece
 Se colocan en `data/raw/` con estos nombres (el sufijo después del año puede variar):
 
 ```
@@ -125,5 +125,7 @@ results/         resultados con fecha; results/producto/ (modelo final y reprodu
 
 ## Licencia
 
-MIT (ver [LICENSE](LICENSE)). La licencia cubre el código y los resultados de este repositorio. No cubre los datos
-del OECE, que se descargan de su portal y se rigen por sus propios términos.
+- **Código:** MIT (ver [LICENSE](LICENSE)).
+- **Documentación:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- **Datos:** no están en el repositorio ni los cubren estas licencias. Son del OECE: se descargan de su portal
+  (https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece) y se rigen por sus propios términos.

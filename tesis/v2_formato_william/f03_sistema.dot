@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; nodesep=0.4; ranksep=0.4; compound=true;
+ node [shape=box style="rounded,filled" fillcolor=white fontname="Liberation Sans" fontsize=10 color="#505050" penwidth=1.0 margin="0.12,0.06"];
+ edge [color="#404040" arrowsize=0.6 fontname="Liberation Sans" fontsize=8];
+ subgraph cluster_in { label=<<b>ENTRADA DE DATOS</b>>; fontname="Liberation Sans" fontsize=11; style="rounded"; color="#9a9a9a";
+  conv [label="CONVOCATORIAS\n2018–2026\n(.xlsx / .csv)"]; des [label="DESIERTOS\n2018–2026\n(.xlsx / .csv)"]; }
+ subgraph cluster_core { label=<<b>SISTEMA CENTRAL (oece-leak)</b>>; fontname="Liberation Sans" fontsize=11; style="rounded,filled"; fillcolor="#f7f7f7"; color="#9a9a9a";
+  q [label="Control de calidad de fechas\n(falla si supera 1 %)"]; e [label="Etiquetado por proceso\n(desierto total / contratado)"];
+  v [label="Variables disponibles al convocar\n+ guardia contra fugas"]; m [label="GBM + historia + texto\n(modelo final)"]; }
+ subgraph cluster_out { label=<<b>RESULTADOS</b>>; fontname="Liberation Sans" fontsize=11; style="rounded"; color="#9a9a9a";
+  r [label="Ranking de riesgo\n(puntaje y percentil)"]; t [label="Tablas de evaluación\n(TABLAS_FINALES)"]; }
+ u [label="Usuario / órgano de control", shape=plaintext];
+ conv->q; des->q; q->e->v->m; m->r [label="CLI / API"]; m->t [label="scripts/reproducir.py"]; u->q [label="sube archivo", style=dashed];
+}

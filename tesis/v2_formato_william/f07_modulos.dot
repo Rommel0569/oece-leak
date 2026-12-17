@@ -1,0 +1,28 @@
+digraph G { rankdir=TB; nodesep=0.3; ranksep=0.5;
+ node [shape=plaintext fontname="Liberation Sans" fontsize=8]; edge [color="#404040" arrowsize=0.6 style=dashed];
+ cli [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#dbe7f5"><b>cli.py</b></td></tr><tr><td align="left">cmd_predecir()</td></tr><tr><td align="left">cmd_entrenar_final()</td></tr><tr><td align="left">main()</td></tr></table>>];
+ app [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#fbe9c0"><b>app/main.py</b></td></tr><tr><td align="left">GET /salud</td></tr><tr><td align="left">POST /calidad</td></tr><tr><td align="left">POST /predecir</td></tr></table>>];
+ prod [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#fbe9c0"><b>producto.py</b></td></tr><tr><td align="left">entrenar()</td></tr><tr><td align="left">guardar() · cargar()</td></tr><tr><td align="left">predecir()</td></tr><tr><td align="left">exigir_texto()</td></tr><tr><td align="left">informe_calidad()</td></tr></table>>];
+ io [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>io.py</b></td></tr><tr><td align="left">leer_tabla()</td></tr><tr><td align="left">norm()</td></tr></table>>];
+ lab [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>labels.py</b></td></tr><tr><td align="left">parse_fecha()</td></tr><tr><td align="left">procesos()</td></tr><tr><td align="left">etiquetar()</td></tr></table>>];
+ cal [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>calidad.py</b></td></tr><tr><td align="left">tabla_calidad()</td></tr><tr><td align="left">verificar()</td></tr><tr><td align="left">simular_dayfirst()</td></tr><tr><td align="left">CalidadFechasError</td></tr></table>>];
+ fea [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>features.py</b></td></tr><tr><td align="left">base()</td></tr><tr><td align="left">historia_entidad()</td></tr><tr><td align="left">asegurar_sin_fuga()</td></tr></table>>];
+ txt [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>h4_features.py</b></td></tr><tr><td align="left">ajustar_texto()</td></tr><tr><td align="left">puntuar_texto()</td></tr><tr><td align="left">puntaje_texto()</td></tr></table>>];
+ mod [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>models.py</b></td></tr><tr><td align="left">ReglaTasa</td></tr><tr><td align="left">Logistica</td></tr><tr><td align="left">GBM</td></tr><tr><td align="left">limitar_categorias()</td></tr></table>>];
+ spl [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>splits.py</b></td></tr><tr><td align="left">rolling_origin()</td></tr><tr><td align="left">split_fijo()</td></tr></table>>];
+ eva [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="3" color="#505050"><tr><td bgcolor="#ffffff"><b>evaluate.py</b></td></tr><tr><td align="left">metricas()</td></tr><tr><td align="left">carga_revision()</td></tr><tr><td align="left">bootstrap_ic()</td></tr><tr><td align="left">diferencia_pareada_ic()</td></tr></table>>];
+ {rank=same; cli; app;} {rank=same; io; lab; cal;} {rank=same; fea; txt; mod;} {rank=same; spl; eva;}
+ cli->prod;
+ app->prod;
+ prod->cal;
+ prod->fea;
+ prod->txt;
+ prod->mod;
+ prod->io;
+ io->lab;
+ fea->mod;
+ txt->mod;
+ mod->eva;
+ spl->eva;
+ lab->fea;
+}

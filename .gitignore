@@ -19,3 +19,8 @@ __pycache__/
 .pytest_cache/
 # Corridas de reproducción (se regeneran con scripts/reproducir.py)
 results/producto/reproduccion/
+# Borradores y fuentes que no se publican
+tesis/fuentes_no_publicar/
+articulo/*.docx
+tesis/*.docx
+*.pdf

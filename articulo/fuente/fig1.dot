@@ -1,0 +1,14 @@
+digraph G {
+ node [shape=box, fontname="Liberation Sans", fontsize=10, style="rounded", penwidth=0.9, width=1.75, height=0.75, fixedsize=true];
+ edge [arrowsize=0.6, penwidth=0.8];
+ c [label="CONVOCATORIAS\n(dates yyyy-mm-dd)", pos="0,1.6!"];
+ d [label="DESIERTOS\n(dates dd/mm/yyyy)", pos="0,0.4!"];
+ q [label="Explicit date parsing\n+ date QC (≤ 1 %)", pos="2.3,1!"];
+ l [label="Process-level label\n(total = 1, contracted = 0,\npartial excluded)", pos="4.6,1!"];
+ g [label="Leakage guard\n(no source-revealing or\npost-call fields)", pos="6.9,1!"];
+ f [label="Call-time features\n+ entity history (t−1)\n+ out-of-fold text score", pos="6.9,-0.6!"];
+ m [label="Rate rule, logistic,\nGBM, GBM + history\n(+ text)", pos="4.6,-0.6!"];
+ v [label="Rolling-origin and\nout-of-time tests,\nentity bootstrap", pos="2.3,-0.6!"];
+ p [label="Product: CLI, FastAPI,\nDocker, one-command\nreproduction", pos="0,-0.6!"];
+ c->q; d->q; q->l; l->g; g->f; f->m; m->v; v->p;
+}

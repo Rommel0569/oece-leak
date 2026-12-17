@@ -1,0 +1,14 @@
+digraph G { rankdir=TB; nodesep=0.45; ranksep=0.55; splines=ortho; newrank=true;
+ node [shape=box style="rounded" fontname="Liberation Sans" fontsize=11 color="#404040" penwidth=1.2 width=2.0 height=0.95 margin="0.12,0.08"];
+ edge [color="#404040" arrowsize=0.7 penwidth=1.0];
+ P1 [label=<<b>P1</b><br/><font point-size="9">Carga de tablas y<br/>control de fechas</font>>];
+ P2 [label=<<b>P2</b><br/><font point-size="9">Etiquetado a nivel<br/>de proceso</font>>];
+ P3 [label=<<b>P3</b><br/><font point-size="9">Variables sin fuga<br/>y auditoría</font>>];
+ P4 [label=<<b>P4</b><br/><font point-size="9">Entrenamiento<br/>de modelos</font>>];
+ P5 [label=<<b>P5</b><br/><font point-size="9">Validación temporal<br/>y prueba 2026</font>>];
+ P6 [label=<<b>P6</b><br/><font point-size="9">Mejora preinscrita<br/>(texto, H5)</font>>];
+ P7 [label=<<b>P7</b><br/><font point-size="9">Producto: ranking,<br/>CLI y servicio web</font>>];
+ {rank=same; P1; P2; P3; P4;} {rank=same; P7; P6; P5;}
+ P1->P2->P3->P4; P4->P5; P6->P5 [dir=back]; P7->P6 [dir=back];
+ P1->P7 [style=invis]; P2->P6[style=invis]; P3->P5[style=invis];
+}

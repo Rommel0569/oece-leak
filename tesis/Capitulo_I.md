@@ -31,6 +31,7 @@ Estos dos hechos hacen que un modelo con buen desempeño aparente en validación
 2. ¿Supera un modelo de aprendizaje automático (GBM) a una regla simple basada en la tasa histórica por tipo de proceso y objeto, y a una regresión logística?
 3. ¿Se mantiene el desempeño entre años consecutivos, y qué ocurre con el cambio de régimen normativo de 2025?
 4. ¿Cuántos procesos debe revisar una entidad supervisora por cada desierto detectado al usar el modelo para priorizar?
+5. ¿Qué información adicional, disponible al convocar, mejora el modelo de forma robusta?
 
 ## 1.3 Objetivos
 
@@ -43,7 +44,8 @@ Estos dos hechos hacen que un modelo con buen desempeño aparente en validación
 3. Comparar una regla de base, una regresión logística y un GBM mediante validación de origen móvil (*rolling-origin*), con intervalos de confianza por entidad.
 4. Cuantificar el efecto del cambio de régimen de 2025 y probar fuera de tiempo, con datos de 2026, si reentrenar recupera el desempeño.
 5. Expresar el resultado como carga de revisión (procesos revisados por desierto detectado) y como importancia por grupos de variables.
-6. Entregar el pipeline como herramienta reproducible (línea de comandos y servicio web).
+6. Evaluar, con un protocolo fijado antes de ver resultados, variables adicionales disponibles al convocar (historia por catálogo y zona, monto relativo, competencia, texto de la descripción e hiperparámetros).
+7. Entregar el pipeline como herramienta reproducible (línea de comandos y servicio web).
 
 ## 1.4 Hipótesis
 
@@ -54,6 +56,7 @@ Las hipótesis están declaradas tal como se contrastaron. La hipótesis H1 se r
 - **H2 (confirmada).** El GBM supera a la regla y a la logística, con diferencia pareada de AUC cuyo IC 95 % excluye cero.
 - **H3 (no se cumple por 2025).** El AUC cambia a lo sumo 0.03 entre años consecutivos.
 - **H4 (fijada antes de ver 2026; rechazada).** (a) AUC del modelo reentrenado con 2025 ≥ 0.66 en 2026. (b) La mejora del modelo reentrenado sobre el no reentrenado es ≥ 0.03.
+- **H5 (fijada antes de ver resultados; confirmada para el texto).** Al menos una variable adicional disponible al convocar mejora el AUC con IC 95 % > 0 en 2022, 2023 y 2024, sin reducir la precisión en el 10 % superior. Solo el puntaje de texto de la descripción del ítem cumplió la regla; en 2026 el AUC pasó de 0.6748 a 0.6883 (`results/h4/`).
 
 ## 1.5 Variables
 
@@ -66,6 +69,7 @@ Las hipótesis están declaradas tal como se contrastaron. La hipótesis H1 se r
 | | Entidad y territorio | Tipo de entidad y departamento |
 | | Mes | Mes de la fecha de convocatoria |
 | | Historia de la entidad | Tasa de desierto de la entidad en el año calendario anterior (ya resuelto) y número de procesos de ese año |
+| | Puntaje de texto (H5) | Puntaje de un clasificador TF-IDF sobre la descripción del ítem, ajustado solo con los años de entrenamiento y calculado fuera de muestra |
 | Control | Año de la prueba | Define el bloque de validación temporal |
 
 No se usan como predictoras las tablas posteriores a la convocatoria (ofertantes, adjudicaciones, contratos), porque contienen información posterior al evento.
@@ -81,7 +85,7 @@ No se usan como predictoras las tablas posteriores a la convocatoria (ofertantes
 
 **Metodológica.** Muestra, con una ablación pareada, que un error de lectura de fechas basta para llevar el AUC de 0.70 a 0.89 en validación interna y que el efecto desaparece al probar en años posteriores. El mismo resultado puede servir como lista de verificación a quien trabaje con estos datos.
 
-**Práctica.** Convierte el resultado en una cifra operativa: con el modelo, al revisar el 10 % de procesos de mayor riesgo en 2026 se necesitan 2.81 revisiones por desierto detectado, frente a 5.7 al azar (T19).
+**Práctica.** Convierte el resultado en una cifra operativa: con el modelo, al revisar el 10 % de procesos de mayor riesgo en 2026 se necesitan 2.81 revisiones por desierto detectado, frente a 5.7 al azar (T19); con el texto de la descripción (H5), 2.66.
 
 **Científica.** Hasta donde se revisó, no se identificó una evaluación peruana de procesos desiertos con validación temporal estricta y auditoría de fugas entre tablas. Esta afirmación se basa en una búsqueda que leyó resúmenes y no incluyó repositorios de código; debe actualizarse antes de la defensa.
 
@@ -91,7 +95,7 @@ No se usan como predictoras las tablas posteriores a la convocatoria (ofertantes
 
 **Limitaciones.**
 
-1. El desempeño es modesto: AUC de 0.70–0.73 en años del mismo régimen y 0.6748 en 2026 (T19). El modelo sirve para priorizar la revisión, no para decidir.
+1. El desempeño es modesto: AUC de 0.70–0.73 en años del mismo régimen y 0.6748 en 2026 (T19), 0.6883 con el texto de la descripción (H5). El modelo sirve para priorizar la revisión, no para decidir.
 2. Las probabilidades no están calibradas, sobre todo después del cambio de régimen; el resultado se presenta como un ranking.
 3. En obras, el GBM no mejora a la regla.
 4. Octubre y noviembre de 2026 se excluyen de la prueba porque las etiquetas aún no maduran.
@@ -104,7 +108,7 @@ No se usan como predictoras las tablas posteriores a la convocatoria (ofertantes
 
 ## 1.10 Técnicas e instrumentos
 
-Descarga y consolidación de tablas abiertas; control automático de calidad de fechas; validación de origen móvil; bootstrap agrupado por entidad (B = 1000, 3 semillas); diferencias pareadas de AUC; valores de Shapley exactos por grupos de variables; calibración isotónica.
+Descarga y consolidación de tablas abiertas; control automático de calidad de fechas; validación de origen móvil; representación TF-IDF del texto de la descripción; bootstrap agrupado por entidad (B = 1000, 3 semillas); diferencias pareadas de AUC; valores de Shapley exactos por grupos de variables; calibración isotónica.
 
 ## 1.11 Cronograma
 

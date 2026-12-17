@@ -1,0 +1,13 @@
+digraph G { rankdir=TB; nodesep=0.3; ranksep=0.3; newrank=true;
+ node [shape=box style="rounded,filled" fillcolor=white fontname="Liberation Sans" fontsize=9 color="#505050" margin="0.1,0.05"];
+ edge [color="#404040" arrowsize=0.6 fontname="Liberation Sans" fontsize=8];
+ subgraph cluster_ent { label=<<b>Entidad pública</b>>; fontname="Liberation Sans" fontsize=10; style=filled; fillcolor="#f6f6f6"; color="#9a9a9a";
+  s1 [shape=circle label="" width=0.25 fixedsize=true]; e1 [label="Registra la\nconvocatoria en SEACE"]; e3 [label="Revisa bases y\nvalor referencial"]; e4 [label="Publica o corrige\nla convocatoria"]; f1 [shape=doublecircle label="" width=0.2 fixedsize=true]; }
+ subgraph cluster_oece { label=<<b>OECE</b>>; fontname="Liberation Sans" fontsize=10; style=filled; fillcolor="#eef3fa"; color="#7f9cc4";
+  o1 [label="Publica datos abiertos\n(CONVOCATORIAS)"]; }
+ subgraph cluster_ctrl { label=<<b>Órgano de control / supervisor</b>>; fontname="Liberation Sans" fontsize=10; style=filled; fillcolor="#fdf6e3"; color="#b8a46a";
+  c1 [label="Descarga convocatorias\nnuevas"]; c2 [label="Ejecuta predecir\n(CLI o servicio web)"]; g1 [shape=diamond label="¿Proceso en el\n10 % superior?" fontsize=8]; c3 [label="Prioriza revisión\ny recomienda ajustes"]; c4 [label="Sin acción\nprioritaria"]; }
+ subgraph cluster_sys { label=<<b>Sistema oece-leak</b>>; fontname="Liberation Sans" fontsize=10; style=filled; fillcolor="#e3f1e3"; color="#8fb58f";
+  y1 [label="Control de fechas\ny variables"]; y2 [label="Ranking de riesgo\n(puntaje y percentil)"]; }
+ s1->e1->o1->c1->c2->y1->y2->g1; g1->c3 [label="sí"]; g1->c4 [label="no"]; c3->e3->e4->f1;
+}

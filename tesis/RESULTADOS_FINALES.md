@@ -15,6 +15,12 @@ Fuente única de cifras: `results/TABLAS_FINALES.md` (generado el 2026-12-16 06:
 
 Las hipótesis H4a y H4b se fijaron antes de ver los resultados de 2026 (T20).
 
+| Hipótesis | Evidencia | Fuente | Veredicto |
+|---|---|---|---|
+| **H5**: alguna variable adicional disponible al convocar mejora el AUC (IC 95 % > 0 en 2022, 2023 y 2024, sin bajar la precisión en el 10 % superior) | Solo el texto de la descripción del ítem: +0.0103, +0.0145, +0.0139. Historia CUBSO/zona pasa sola pero no aporta junto al texto. Monto relativo, competencia e hiperparámetros: IC con cero. En 2026: 0.6883 [0.6705, 0.7073] frente a 0.6748; ΔAUC +0.0135 [+0.0102, +0.0166]; precisión top 10 % 37.6 %; 2.66 revisiones por desierto | `results/h4/` | **Confirmada para el texto** |
+
+La regla de H5 se fijó antes de ver resultados y 2026 se usó una sola vez. La carpeta de resultados conserva el nombre `h4`.
+
 ## Cifras para citar
 
 **Datos (T01).** 574,687 procesos en 2018–2026 (partes parciales excluidas). Tasa de desierto por cohorte entre 16.4 % (2018) y 19.7 % (2022); 17.1 % en 2026 (56,729 procesos).

@@ -1,0 +1,9 @@
+digraph G { rankdir=TB; nodesep=0.25; ranksep=0.35;
+ node [shape=box style="rounded,filled" fillcolor=white fontname="Liberation Sans" fontsize=10 color="#505050" width=1.5 height=0.45];
+ edge [style=invis];
+ subgraph cluster_a { label=<<b>Análisis y modelos</b>>; fontname="Liberation Sans" fontsize=11; style=rounded; color="#9a9a9a"; a1[label="Python 3.13"]; a2[label="pandas"]; a3[label="NumPy"]; a4[label="scikit-learn"]; a5[label="joblib"]; a1->a2->a3->a4->a5; }
+ subgraph cluster_b { label=<<b>Servicio web</b>>; fontname="Liberation Sans" fontsize=11; style=rounded; color="#9a9a9a"; b1[label="FastAPI"]; b2[label="Uvicorn"]; b3[label="python-multipart"]; b1->b2->b3; }
+ subgraph cluster_c { label=<<b>Despliegue</b>>; fontname="Liberation Sans" fontsize=11; style=rounded; color="#9a9a9a"; c1[label="Docker"]; }
+ subgraph cluster_d { label=<<b>Calidad y versionado</b>>; fontname="Liberation Sans" fontsize=11; style=rounded; color="#9a9a9a"; d1[label="pytest"]; d2[label="Git / GitHub"]; d1->d2; }
+ subgraph cluster_e { label=<<b>Datos</b>>; fontname="Liberation Sans" fontsize=11; style=rounded; color="#9a9a9a"; e1[label="openpyxl"]; e2[label="pyarrow (Parquet)"]; e1->e2; }
+}

@@ -1,0 +1,10 @@
+digraph G { rankdir=TB; nodesep=0.3; ranksep=0.22;
+ node [shape=box style="rounded" fontname="Liberation Sans" fontsize=9 color="#505050" width=3.2 height=0.32];
+ edge [color="#404040" arrowsize=0.55];
+ i [shape=circle label="" width=0.2 fixedsize=true style=filled fillcolor="#404040"];
+ p1 [label="1. Convertir tablas originales"]; p2 [label="2. Construir tablas por proceso"]; q [shape=diamond label="¿Control de fechas\n≤ 1 %?" width=1.8 height=0.7 fontsize=8];
+ x [label="Detener con error\n(CalidadFechasError)" color="#a04040"];
+ p3 [label="3. Reconvocatoria"]; p4 [label="4. Placebo global"]; p5 [label="5. Comparación de reconvocatoria (2 lecturas)"]; p6 [label="6. Ablación de fugas"]; p7 [label="7. Validación rolling-origin"]; p8 [label="8. H3 y variante de reentrenamiento"]; p9 [label="9. Calibración, carga, SHAP y subgrupos"]; p10 [label="10. Prueba fuera de tiempo 2026"]; p11 [label="11. Consolidar TABLAS_FINALES"];
+ f [shape=doublecircle label="" width=0.18 fixedsize=true style=filled fillcolor="#404040"];
+ i->p1->p2->q; q->p3 [label=" sí" fontsize=8 fontname="Liberation Sans"]; q->x [label=" no" fontsize=8 fontname="Liberation Sans"]; p3->p4->p5->p6->p7->p8->p9->p10->p11->f;
+}
