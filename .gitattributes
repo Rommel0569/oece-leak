@@ -1,0 +1,3 @@
+# Archivos congelados: se guardan byte a byte (sin conversión de fin de línea) para que su SHA-256 sea verificable
+results/producto/ranking_prospectivo_*.csv -text
+results/producto/ranking_prospectivo_*.sha256 -text
