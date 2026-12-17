@@ -84,6 +84,7 @@ docker run -p 8000:8000 -v "$(pwd)/results/producto/modelo:/modelo:ro" oece-leak
 
 | Ruta | Método | Qué hace |
 |---|---|---|
+| `/` | GET | **Interfaz web** (subir archivo → verificar calidad → ver ranking); accesible WCAG 2.1 AA, sin dependencias externas. Ver [docs/interfaz.md](docs/interfaz.md) |
 | `/salud` | GET | Estado del servicio y del modelo (fecha de corte, n de entrenamiento) |
 | `/calidad` | POST (archivo) | Informe del control de fechas del archivo de CONVOCATORIAS |
 | `/predecir` | POST (archivo, `?top=100`) | Ranking de riesgo; 422 si el control de fechas falla o si falta `descripcion_item` |

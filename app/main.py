@@ -1,7 +1,8 @@
 """Servicio web del producto (FastAPI).
 
 Rutas:
-  GET  /salud      estado del servicio y del modelo cargado
+  GET  /           interfaz web (app/static/index.html; /static sirve estilos.css y app.js)
+  GET  /salud     estado del servicio y del modelo cargado
   POST /calidad    sube un archivo de CONVOCATORIAS (xlsx o csv) y devuelve el informe del control de fechas
   POST /predecir   sube un archivo de CONVOCATORIAS y devuelve el ranking de riesgo (puntaje y percentil);
                    exige la columna descripcion_item (el modelo usa texto libre): si falta responde 422
@@ -14,13 +15,24 @@ import tempfile
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from oece_leak import calidad, producto
+
+ESTATICOS = Path(__file__).resolve().parent / "static"
 
 app = FastAPI(title="oece-leak: ranking de riesgo de procesos desiertos",
               description="Ranking de riesgo (no probabilidad calibrada). Desempeño modesto (AUC ~0.66-0.68 fuera de "
                           "tiempo en 2026). Cambio de régimen en abril de 2025 (nuevos tipos de proceso).")
 _estado = {"art": None, "meta": None, "error": None}
+app.mount("/static", StaticFiles(directory=ESTATICOS), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def inicio():
+    """Interfaz web (app/static): HTML, CSS y JS puros, sin CDN; funciona sin conexión a internet."""
+    return FileResponse(ESTATICOS / "index.html")
 
 
 def _modelo():

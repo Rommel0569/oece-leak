@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oece-leak · Ranking de riesgo de procesos desiertos</title>
+  <meta name="description" content="Ordena los procesos de un archivo de CONVOCATORIAS del OECE según su riesgo de quedar desiertos, para priorizar revisiones.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <h1 class="cabecera__titulo">oece-leak <span aria-hidden="true">·</span> <span class="cabecera__sub">Ranking de riesgo de procesos desiertos</span></h1>
+      <div id="estado" class="estado estado--consultando" role="status" aria-live="polite">
+        <span class="estado__punto" aria-hidden="true"></span>
+        <span id="estado-texto">Consultando el estado del modelo…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="principal" class="contenedor" tabindex="-1">
+    <p class="aviso" role="note">
+      <span class="aviso__icono" aria-hidden="true">!</span>
+      <span><strong>Aviso:</strong> Es un ranking para priorizar revisiones, no una probabilidad ni una prueba de irregularidad.
+      Desempeño fuera de tiempo: AUC ≈ 0.69 (2026).</span>
+    </p>
+
+    <nav aria-label="Pasos del proceso">
+      <ol class="pasos">
+        <li id="indicador-1" class="pasos__item" aria-current="step"><span class="pasos__num" aria-hidden="true">1</span><span>Subir archivo</span><span class="pasos__estado" id="estado-paso-1">actual</span></li>
+        <li id="indicador-2" class="pasos__item"><span class="pasos__num" aria-hidden="true">2</span><span>Verificar calidad</span><span class="pasos__estado" id="estado-paso-2">pendiente</span></li>
+        <li id="indicador-3" class="pasos__item"><span class="pasos__num" aria-hidden="true">3</span><span>Ver ranking</span><span class="pasos__estado" id="estado-paso-3">pendiente</span></li>
+      </ol>
+    </nav>
+
+    <div class="pasos-grid">
+      <section class="tarjeta" aria-labelledby="t-paso1">
+        <h2 id="t-paso1" class="tarjeta__titulo"><span class="insignia" aria-hidden="true">1</span>Subir archivo</h2>
+        <div id="zona" class="zona">
+          <p class="zona__texto">Arrastre y suelte el archivo aquí, o</p>
+          <input id="archivo" class="visualmente-oculto" type="file" accept=".xlsx,.xls,.csv" aria-describedby="ayuda-archivo">
+          <label for="archivo" class="boton boton--secundario">Seleccionar archivo</label>
+          <p id="ayuda-archivo" class="ayuda">Archivo de CONVOCATORIAS del OECE (.xlsx, .xls o .csv); debe incluir la columna <code>descripcion_item</code>.</p>
+        </div>
+        <p id="archivo-info" class="archivo-info" aria-live="polite"></p>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-paso2">
+        <h2 id="t-paso2" class="tarjeta__titulo"><span class="insignia" aria-hidden="true">2</span>Verificar calidad</h2>
+        <p class="ayuda">Comprueba que las fechas se leyeron bien. Si más del 1 % de las convocatorias cae en fin de semana o tiene plazos negativos, el archivo se rechaza.</p>
+        <button id="btn-calidad" class="boton" type="button" disabled>Verificar calidad</button>
+        <div id="calidad-res" class="calidad-res" aria-live="polite"></div>
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-paso3">
+        <h2 id="t-paso3" class="tarjeta__titulo"><span class="insignia" aria-hidden="true">3</span>Ver ranking</h2>
+        <div class="controles">
+          <div class="campo">
+            <label for="top">Mostrar top</label>
+            <select id="top">
+              <option value="50">50 procesos</option>
+              <option value="100" selected>100 procesos</option>
+              <option value="500">500 procesos</option>
+              <option value="100000">Todos</option>
+            </select>
+          </div>
+          <button id="btn-ranking" class="boton" type="button" disabled>Generar ranking</button>
+        </div>
+        <p class="ayuda">Puede cambiar de archivo o de top y volver a generar el ranking sin recargar la página.</p>
+        <div id="progreso" class="progreso" role="status" aria-live="polite" hidden>
+          <span class="progreso__barra" aria-hidden="true"><span></span></span>
+          <span id="progreso-texto">Procesando el archivo…</span>
+        </div>
+      </section>
+    </div>
+
+    <div id="mensajes" class="mensajes" role="alert" aria-live="assertive"></div>
+
+    <section id="resultados" class="resultados" aria-labelledby="t-res" hidden>
+      <h2 id="t-res" class="resultados__titulo" tabindex="-1">Resultado</h2>
+      <div class="resultados__grid">
+        <aside class="resumen" aria-label="Resumen del resultado">
+          <dl class="tarjetas">
+            <div class="kpi"><dt>Procesos evaluados</dt><dd id="kpi-n" class="kpi__valor">—</dd></div>
+            <div class="kpi"><dt>Procesos con tipo no visto</dt><dd id="kpi-nuevos" class="kpi__valor">—</dd></div>
+            <div class="kpi"><dt>Fecha de corte del modelo</dt><dd id="kpi-corte" class="kpi__valor">—</dd></div>
+            <div class="kpi"><dt>Tiempo de respuesta</dt><dd id="kpi-tiempo" class="kpi__valor">—</dd></div>
+          </dl>
+          <button id="btn-csv" class="boton boton--secundario boton--ancho" type="button">Descargar CSV</button>
+          <p class="ayuda">El CSV contiene las filas mostradas, con el filtro y el orden actuales.</p>
+        </aside>
+
+        <div class="tabla-zona">
+          <div class="campo campo--buscar">
+            <label for="buscar">Buscar por código, entidad o descripción</label>
+            <input id="buscar" type="search" autocomplete="off" aria-describedby="conteo">
+          </div>
+          <div class="orden-movil">
+            <div class="campo">
+              <label for="orden-col">Ordenar por</label>
+              <select id="orden-col">
+                <option value="posicion">Posición</option><option value="codigoconvocatoria">Código de convocatoria</option>
+                <option value="codigoentidad">Entidad (código)</option><option value="tipoprocesoseleccion">Tipo de proceso</option>
+                <option value="objetocontractual">Objeto</option><option value="fecha_convocatoria">Fecha</option>
+                <option value="descripcion_proceso">Descripción</option><option value="percentil">Percentil de riesgo</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="orden-dir">Sentido</label>
+              <select id="orden-dir"><option value="asc">Ascendente</option><option value="desc">Descendente</option></select>
+            </div>
+          </div>
+          <p id="conteo" class="conteo" aria-live="polite"></p>
+          <div class="tabla-scroll" role="region" aria-labelledby="cap-tabla" tabindex="0">
+            <table class="tabla" role="table">
+              <caption id="cap-tabla">Ranking de riesgo (posición 1 = mayor riesgo dentro del archivo)</caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col" class="num" aria-sort="ascending"><button type="button" data-col="posicion">Posición</button></th>
+                  <th role="columnheader" scope="col"><button type="button" data-col="codigoconvocatoria">Código de convocatoria</button></th>
+                  <th role="columnheader" scope="col"><button type="button" data-col="codigoentidad">Entidad (código)</button></th>
+                  <th role="columnheader" scope="col"><button type="button" data-col="tipoprocesoseleccion">Tipo de proceso</button></th>
+                  <th role="columnheader" scope="col"><button type="button" data-col="objetocontractual">Objeto</button></th>
+                  <th role="columnheader" scope="col" class="num"><button type="button" data-col="fecha_convocatoria">Fecha</button></th>
+                  <th role="columnheader" scope="col"><button type="button" data-col="descripcion_proceso">Descripción</button></th>
+                  <th role="columnheader" scope="col" class="num"><button type="button" data-col="percentil">Percentil de riesgo</button></th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo" role="rowgroup"></tbody>
+            </table>
+          </div>
+          <nav class="paginacion" aria-label="Paginación de la tabla">
+            <button id="pag-ant" class="boton boton--secundario" type="button">Anterior</button>
+            <span id="pag-texto" aria-live="polite"></span>
+            <button id="pag-sig" class="boton boton--secundario" type="button">Siguiente</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__fila">
+      <span>Modelo v1.1-h4</span>
+      <a href="https://github.com/Rommel0569/oece-leak">Repositorio en GitHub</a>
+      <span>Datos: <a href="https://www.gob.pe/14272-acceder-al-portal-de-datos-abiertos-del-oece">Portal de Datos Abiertos del OECE</a></span>
+    </div>
+  </footer>
+</body>
+</html>

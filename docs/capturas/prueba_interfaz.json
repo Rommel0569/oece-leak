@@ -1,0 +1,74 @@
+{
+  "escritorio": {
+    "calidad": "Resultado: OK. Las fechas se leyeron correctamente; puede generar el ranking.",
+    "texto_boton_durante": "Procesando…",
+    "status_predecir": 200,
+    "segundos": 1.26,
+    "kpi_n": "6,182\nse muestran 100",
+    "kpi_nuevos": "0\n0.0 % del archivo; puntaje menos confiable",
+    "kpi_corte": "30/09/2026",
+    "kpi_tiempo": "1.2 s\nsubida, lectura y puntuación",
+    "filas_pagina": 25,
+    "paginacion": "Página 1 de 4 (filas 1–25)"
+  },
+  "orden_percentil_asc": "ascending",
+  "busqueda_obra": "27 de 100 procesos coinciden con la búsqueda.",
+  "axe_escritorio_resultados": {
+    "violaciones": [],
+    "aprobadas": 32,
+    "incompletas": [
+      {
+        "id": "color-contrast",
+        "nodos": 4
+      }
+    ]
+  },
+  "teclado_tab": [
+    "A  Saltar al contenido principal",
+    "INPUT archivo Seleccionar archivo",
+    "SELECT top Mostrar top",
+    "A  Repositorio en GitHub",
+    "A  Portal de Datos Abiertos del OECE",
+    "BODY  Saltar al contenido principal\noece-leak · Ranking de r",
+    "A  Saltar al contenido principal",
+    "INPUT archivo Seleccionar archivo",
+    "SELECT top Mostrar top",
+    "A  Repositorio en GitHub",
+    "A  Portal de Datos Abiertos del OECE",
+    "BODY  Saltar al contenido principal\noece-leak · Ranking de r"
+  ],
+  "foco_visible": true,
+  "axe_escritorio_inicio": {
+    "violaciones": [],
+    "aprobadas": 25,
+    "incompletas": []
+  },
+  "error_sin_descripcion": "No se pudo completar: Falta la columna descripcion_item.\n\nQué hacer: Use el archivo completo de CONVOCATORIAS del OECE, que incluye la descripción de cada ítem.",
+  "error_extension": "No se pudo completar: el archivo «_no_valido.txt» no es .xlsx, .xls ni .csv.\n\nQué hacer: Seleccione el archivo de CONVOCATORIAS del OECE en uno de esos formatos.",
+  "boton_ranking_deshabilitado_tras_extension_invalida": true,
+  "zoom200_sin_desplazamiento_horizontal_de_pagina": true,
+  "movil": {
+    "calidad": "Resultado: OK. Las fechas se leyeron correctamente; puede generar el ranking.",
+    "texto_boton_durante": "Procesando…",
+    "status_predecir": 200,
+    "segundos": 1.17,
+    "kpi_n": "6,182\nse muestran 50",
+    "kpi_nuevos": "0\n0.0 % del archivo; puntaje menos confiable",
+    "kpi_corte": "30/09/2026",
+    "kpi_tiempo": "1.1 s\nsubida, lectura y puntuación",
+    "filas_pagina": 25,
+    "paginacion": "Página 1 de 2 (filas 1–25)"
+  },
+  "movil_orden_percentil_asc_primera_fila": "99.2 %",
+  "movil_sin_desplazamiento_horizontal_de_pagina": true,
+  "axe_movil_resultados": {
+    "violaciones": [],
+    "aprobadas": 32,
+    "incompletas": [
+      {
+        "id": "color-contrast",
+        "nodos": 4
+      }
+    ]
+  }
+}
